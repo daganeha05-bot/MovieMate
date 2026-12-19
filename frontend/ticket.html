@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Ticket — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/ticket.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main class="container ticket-page">
+    <div id="ticket-banner" class="no-print" style="text-align:center;margin-bottom:1.5rem"></div>
+    <div id="ticket-container">
+      <div class="empty-state">Loading your MovieMate ticket...</div>
+    </div>
+    <div class="ticket-actions no-print" id="ticket-actions" style="display:none">
+      <button class="btn btn-primary" id="print-ticket-btn" type="button">Print / Save PDF Ticket</button>
+      <a class="btn btn-secondary" href="bookings.html">Go to My Bookings</a>
+      <a class="btn btn-ghost" href="index.html">Browse More Movies</a>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/ticket.js"></script>
+</body>
+</html>

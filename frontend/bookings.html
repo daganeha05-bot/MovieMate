@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main class="container section">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title"><span class="section-accent"></span>My Bookings</h1>
+        <p class="section-subtitle">View upcoming e-tickets, past shows, payment attempts, and cancellations</p>
+      </div>
+      <a href="index.html#now-showing-section" class="btn btn-primary btn-sm">Book New Tickets</a>
+    </div>
+
+    <div class="genre-pills" style="margin-bottom:1.5rem" id="booking-filter-tabs">
+      <button class="pill active" data-filter="upcoming" type="button">Upcoming</button>
+      <button class="pill" data-filter="previous" type="button">Previous</button>
+      <button class="pill" data-filter="all" type="button">All Bookings</button>
+    </div>
+
+    <div id="bookings-container">
+      <div class="empty-state">Loading your bookings...</div>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/bookings.js"></script>
+</body>
+</html>

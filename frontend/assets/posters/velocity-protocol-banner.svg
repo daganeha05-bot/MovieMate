@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0918"/>
+      <stop offset="55%" stop-color="#300a14"/>
+      <stop offset="100%" stop-color="#0a0918"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="74%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#ff3b30" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0a0918" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="720" fill="url(#bg)"/>
+  <rect width="1600" height="720" fill="url(#glow)"/>
+  <circle cx="880" cy="140" r="2.5" fill="#fff" opacity="0.5"/>
+  <circle cx="1420" cy="180" r="3" fill="#fff" opacity="0.45"/>
+  <circle cx="1010" cy="540" r="2" fill="#fff" opacity="0.4"/>
+  <circle cx="1360" cy="580" r="2.5" fill="#fff" opacity="0.5"/>
+  <g transform='translate(1180,360) scale(1.75)'>
+        <line x1='-165' y1='72' x2='165' y2='-72' stroke='#ff3b30' stroke-width='10' stroke-linecap='round' opacity='0.85'/>
+        <line x1='-145' y1='102' x2='145' y2='-25' stroke='#f59e0b' stroke-width='6' stroke-linecap='round' opacity='0.8'/>
+        <line x1='-160' y1='32' x2='120' y2='-90' stroke='#fff' stroke-width='3' stroke-linecap='round' opacity='0.6'/>
+        <circle cx='0' cy='0' r='82' fill='none' stroke='#ff3b30' stroke-width='3' stroke-dasharray='26 14' opacity='0.6'/>
+        <polygon points='-30,30 70,-28 24,52' fill='url(#accentGrad)' opacity='0.9'/>
+      </g>
+</svg>

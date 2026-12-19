@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Details & Showtimes — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main id="movie-main">
+    <section class="details-hero" id="details-hero">
+      <div class="hero-bg" id="details-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container" id="details-container">
+        <div class="skeleton" style="height:340px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="showtimes-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-accent"></span>Select Theatre &amp; Showtime</h2>
+            <p class="section-subtitle">Choose your preferred city, date, and cinema hall</p>
+          </div>
+        </div>
+
+        <div class="show-filters">
+          <div style="min-width:200px">
+            <label class="form-label" for="city-select" style="display:block;margin-bottom:0.3rem">City</label>
+            <select class="select" id="city-select"></select>
+          </div>
+          <div>
+            <span class="form-label" style="display:block;margin-bottom:0.3rem">Date</span>
+            <div class="date-strip" id="date-strip"></div>
+          </div>
+        </div>
+
+        <div id="theatres-container">
+          <div class="empty-state">Loading available theatres and showtimes...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Trailer Modal -->
+  <div class="modal-backdrop" id="trailer-modal">
+    <div class="modal" style="max-width:720px">
+      <div class="modal-header">
+        <h3 id="trailer-title">Official Trailer</h3>
+        <button class="modal-close" id="trailer-close" type="button" aria-label="Close trailer">✕</button>
+      </div>
+      <div id="trailer-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/movie.js"></script>
+</body>
+</html>

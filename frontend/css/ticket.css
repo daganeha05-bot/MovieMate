@@ -1,0 +1,128 @@
+/* ============================================================
+   MovieMate — Booking Confirmation & Printable Ticket Styles
+   ============================================================ */
+
+.ticket-page {
+  padding: 2.5rem 0 4rem;
+}
+
+.ticket-shell {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  background: linear-gradient(145deg, #121a30, #0c1224);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  display: grid;
+  grid-template-columns: 1fr 250px;
+}
+
+.ticket-main {
+  padding: 2rem;
+  border-right: 2px dashed rgba(148, 163, 184, 0.25);
+  position: relative;
+}
+
+.ticket-main::before,
+.ticket-main::after {
+  content: '';
+  position: absolute;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-strong);
+}
+
+.ticket-main::before { top: -13px; }
+.ticket-main::after { bottom: -13px; }
+
+.ticket-top {
+  display: flex;
+  gap: 1.35rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.ticket-poster {
+  width: 110px;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.15rem;
+}
+
+.ticket-stub {
+  padding: 1.75rem 1.25rem;
+  background: rgba(6, 9, 19, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.qr-frame {
+  background: #ffffff;
+  padding: 0.7rem;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.booking-ref-code {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 720px) {
+  .ticket-shell { grid-template-columns: 1fr; }
+  .ticket-main { border-right: none; border-bottom: 2px dashed rgba(148, 163, 184, 0.25); }
+  .ticket-main::before, .ticket-main::after { display: none; }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .navbar, .footer, .no-print, .toast-stack {
+    display: none !important;
+  }
+  .ticket-page { padding: 0 !important; }
+  .ticket-shell {
+    background: #fff !important;
+    color: #111 !important;
+    border: 2px solid #111 !important;
+    box-shadow: none !important;
+  }
+  .ticket-stub { background: #f8fafc !important; }
+  .info-label { color: #555 !important; }
+  .booking-ref-code { color: #b91c1c !important; }
+  .ticket-main::before, .ticket-main::after { display: none; }
+}

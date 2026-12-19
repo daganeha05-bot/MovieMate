@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Register — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div style="text-align:center">
+        <span class="badge badge-purple" style="margin-bottom:0.65rem">Your Movies. Your Moments.</span>
+        <h1 id="auth-heading" style="font-size:1.8rem">Welcome to MovieMate</h1>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin:0.35rem 0 0">
+          Sign in to reserve seats, manage bookings, and view QR tickets.
+        </p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-tab="login" type="button">Sign In</button>
+        <button class="auth-tab" data-tab="register" type="button">Create Account</button>
+      </div>
+
+      <div id="auth-error" class="form-error" style="display:none"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input class="input" id="login-email" type="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="input" id="login-password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary btn-lg" id="login-submit" type="submit" style="width:100%">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" style="display:none" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input class="input" id="reg-name" type="text" required minlength="2" maxlength="100" placeholder="Aarav Sharma" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input class="input" id="reg-email" type="email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-phone">Phone (Optional)</label>
+          <input class="input" id="reg-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 6 characters)</label>
+          <input class="input" id="reg-password" type="password" required minlength="6" placeholder="Create a strong password" autocomplete="new-password">
+        </div>
+        <button class="btn btn-primary btn-lg" id="register-submit" type="submit" style="width:100%">Create Account</button>
+      </form>
+
+      <div class="demo-hint">
+        <strong>Demo Credentials (local seeded accounts):</strong><br>
+        User: <code>user@moviemate.local</code> / <code>User@123</code><br>
+        Admin: <code>admin@moviemate.local</code> / <code>Admin@123</code>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

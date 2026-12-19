@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMate — Your Movies. Your Moments.</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main>
+    <!-- Featured Hero Banner -->
+    <section class="hero" id="hero-banner" aria-label="Featured Movie">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content" id="hero-content">
+        <div class="hero-eyebrow">
+          <span class="badge badge-red">Featured Premiere</span>
+          <span class="badge badge-purple" id="hero-genre">Loading...</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">MovieMate Cinema</h1>
+        <div class="hero-meta" id="hero-meta"></div>
+        <p class="hero-desc" id="hero-desc">Loading the latest blockbusters and curated cinema experiences near you.</p>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+      <div class="hero-dots" id="hero-dots" aria-label="Select featured movie"></div>
+    </section>
+
+    <!-- Search & Filter Panel -->
+    <div class="container">
+      <section class="search-panel" aria-label="Search and filter movies">
+        <div class="search-row">
+          <div class="input-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input class="input" id="search-input" type="search" placeholder="Search movies, genres, actors, or directors...">
+          </div>
+          <select class="select" id="language-filter" style="min-width:160px" aria-label="Filter by language">
+            <option value="">All Languages</option>
+          </select>
+          <button class="btn btn-ghost" id="clear-filters-btn" type="button">Reset</button>
+        </div>
+        <div class="genre-pills" id="genre-pills">
+          <button class="pill active" data-genre="" type="button">All Genres</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Filtered Search Results (shown only when searching/filtering) -->
+    <section class="section" id="search-results-section" style="display:none">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-accent"></span><span id="search-results-heading">Search Results</span></h2>
+            <p class="section-subtitle" id="search-results-count"></p>
+          </div>
+        </div>
+        <div class="movies-grid" id="search-results-grid"></div>
+      </div>
+    </section>
+
+    <div id="movies-section">
+      <!-- Trending Movies -->
+      <section class="section" id="trending-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title"><span class="section-accent"></span>Trending Movies</h2>
+              <p class="section-subtitle">Audience favorites filling theatres fastest this week</p>
+            </div>
+          </div>
+          <div class="movies-grid" id="trending-grid">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Now Showing -->
+      <section class="section" id="now-showing-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title"><span class="section-accent"></span>Now Showing</h2>
+              <p class="section-subtitle">Pick a movie, choose your city and theatre, and reserve your ideal seats</p>
+            </div>
+          </div>
+          <div class="movies-grid" id="now-showing-grid">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coming Soon -->
+      <section class="section" id="coming-soon-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title"><span class="section-accent"></span>Coming Soon</h2>
+              <p class="section-subtitle">Upcoming releases worth marking on your calendar</p>
+            </div>
+          </div>
+          <div class="movies-grid" id="coming-soon-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d1709"/>
+      <stop offset="100%" stop-color="#0b0f1e"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0b0f1e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050812" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#050812" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="720" fill="url(#bg)"/>
+  <rect width="480" height="720" fill="url(#glow)"/>
+  <circle cx="95" cy="110" r="2" fill="#fff" opacity="0.5"/>
+  <circle cx="385" cy="145" r="2.5" fill="#fff" opacity="0.45"/>
+  <circle cx="145" cy="195" r="1.5" fill="#fff" opacity="0.6"/>
+  <circle cx="345" cy="80" r="1.5" fill="#fff" opacity="0.4"/>
+  <g transform='translate(240,285) scale(1.05)'>
+        <g transform='translate(-68,-20)'><ellipse rx='32' ry='42' fill='#f59e0b' opacity='0.85'/><rect x='-14' y='-46' width='28' height='8' fill='#1f2937'/></g>
+        <g transform='translate(52,-60)'><ellipse rx='24' ry='32' fill='#ec4899' opacity='0.8'/><rect x='-10' y='-35' width='20' height='6' fill='#1f2937'/></g>
+        <g transform='translate(8,26)'><ellipse rx='42' ry='54' fill='url(#accentGrad)'/><rect x='-16' y='-59' width='32' height='9' fill='#1f2937'/><circle cy='6' r='16' fill='#fef3c7' opacity='0.75'/></g>
+        <g transform='translate(-82,68)'><ellipse rx='18' ry='24' fill='#fde68a' opacity='0.55'/></g>
+        <g transform='translate(92,50)'><ellipse rx='14' ry='20' fill='#f59e0b' opacity='0.6'/></g>
+      </g>
+  <rect width="480" height="720" fill="url(#fade)"/>
+  <rect x="26" y="26" width="428" height="668" rx="18" fill="none" stroke="#fff" stroke-opacity="0.09" stroke-width="1.5"/>
+  <text x="240" y="64" text-anchor="middle" fill="#e2e8f0" opacity="0.72" font-family="Arial, sans-serif" font-size="12" letter-spacing="5">MOVIEMATE ORIGINAL</text>
+  <text x="240" y="572" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="4">PAPER</text>
+  <text x="240" y="622" text-anchor="middle" fill="url(#accentGrad)" font-family="Arial, sans-serif" font-size="46" font-weight="900" letter-spacing="5">LANTERNS</text>
+  <text x="240" y="660" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="12" letter-spacing="3.5">AN INDIE ROMANCE · 2026</text>
+</svg>

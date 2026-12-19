@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seats — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/seats.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main class="container">
+    <div id="seat-show-header" class="seat-show-header" style="margin-top:1.75rem">
+      <div>Loading showtime details...</div>
+    </div>
+
+    <div class="seat-page-layout">
+      <!-- Visual Cinema Seating Map -->
+      <section class="seat-arena" aria-label="Cinema seat selection">
+        <div class="screen-container">
+          <div class="screen-curve"></div>
+          <span class="screen-label">All eyes this way · Screen</span>
+        </div>
+
+        <div id="seat-grid-container">
+          <div class="empty-state">Loading seating layout from database...</div>
+        </div>
+
+        <div class="seat-legend">
+          <span class="legend-item"><span class="legend-swatch"></span>Regular</span>
+          <span class="legend-item"><span class="legend-swatch premium"></span>Premium</span>
+          <span class="legend-item"><span class="legend-swatch recliner"></span>Recliner</span>
+          <span class="legend-item"><span class="legend-swatch selected"></span>Selected</span>
+          <span class="legend-item"><span class="legend-swatch booked"></span>Booked</span>
+        </div>
+      </section>
+
+      <!-- Live Booking Summary -->
+      <aside class="summary-panel" aria-label="Booking Summary">
+        <h3 style="margin-bottom:0.85rem">Booking Summary</h3>
+        <div id="summary-movie-info" style="color:var(--text-secondary);font-size:0.88rem;margin-bottom:1rem"></div>
+
+        <div class="summary-row">
+          <span>Selected Seats</span>
+          <strong id="summary-seat-count">0</strong>
+        </div>
+        <div class="selected-chips" id="selected-seat-chips">
+          <span style="color:var(--text-muted);font-size:0.82rem">Click any available seat to begin.</span>
+        </div>
+
+        <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span>Ticket Price</span>
+          <span id="summary-subtotal">₹0.00</span>
+        </div>
+        <div class="summary-row">
+          <span id="summary-fee-label">Convenience Fee</span>
+          <span id="summary-fee">₹0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row summary-total">
+          <span>Total Payable</span>
+          <span id="summary-total">₹0.00</span>
+        </div>
+
+        <div style="margin-top:1.15rem">
+          <button class="btn btn-primary btn-lg" id="proceed-pay-btn" style="width:100%" disabled>
+            Proceed to Pay
+          </button>
+          <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin:0.65rem 0 0">
+            Seat availability is re-verified inside a locked MySQL transaction on checkout.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Simulated DEMO Payment Modal -->
+  <div class="modal-backdrop" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="pay-modal-title">Simulated Checkout</h3>
+        <button class="modal-close" id="payment-close-btn" type="button" aria-label="Close payment modal">✕</button>
+      </div>
+
+      <div id="payment-form-view">
+        <div class="demo-banner">
+          <span>⚠️</span>
+          <div>
+            <strong>DEMO Payment Simulation Only:</strong> No real money is charged. Never enter actual card numbers, CVV, PIN, or banking passwords.
+          </div>
+        </div>
+
+        <div style="background:rgba(6,9,19,0.6);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0.9rem 1rem;margin-bottom:1.1rem;font-size:0.86rem">
+          <div class="summary-row" style="padding:0.2rem 0"><span id="pay-movie-name"></span><strong id="pay-seats-list"></strong></div>
+          <div class="summary-row" style="padding:0.2rem 0"><span>Tickets Subtotal</span><span id="pay-subtotal"></span></div>
+          <div class="summary-row" style="padding:0.2rem 0"><span>Convenience Fee</span><span id="pay-fee"></span></div>
+          <div class="summary-divider" style="margin:0.45rem 0"></div>
+          <div class="summary-row" style="padding:0.15rem 0;font-weight:700;font-size:1rem;color:#fff"><span>Total Payable</span><span id="pay-total"></span></div>
+        </div>
+
+        <div class="method-tabs" role="tablist">
+          <button class="method-tab active" data-method="UPI" type="button">UPI</button>
+          <button class="method-tab" data-method="CARD" type="button">Card</button>
+          <button class="method-tab" data-method="NET_BANKING" type="button">Net Banking</button>
+        </div>
+
+        <div id="method-fields"></div>
+
+        <label class="form-label" style="display:block;margin-top:0.85rem">Simulation Outcome (for testing)</label>
+        <div class="outcome-toggle">
+          <label class="outcome-option">
+            <input type="radio" name="sim-outcome" value="SUCCESS" checked>
+            <span>Simulate Success</span>
+          </label>
+          <label class="outcome-option">
+            <input type="radio" name="sim-outcome" value="FAILURE">
+            <span>Simulate Failure</span>
+          </label>
+        </div>
+
+        <div id="payment-error" class="form-error" style="display:none"></div>
+
+        <button class="btn btn-primary btn-lg" id="pay-now-btn" type="button" style="width:100%">
+          Pay Now (Demo)
+        </button>
+      </div>
+
+      <div id="payment-processing-view" class="processing-view" style="display:none">
+        <div class="processing-ring"></div>
+        <h3>Processing Demo Payment...</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0.5rem 0 0">
+          Re-checking seat availability and committing your transaction securely in MySQL.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/seats.js"></script>
+</body>
+</html>

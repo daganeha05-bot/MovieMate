@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+*.local.properties
+application-local.properties
+
+# Maven / Java build artifacts
+backend/target/
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

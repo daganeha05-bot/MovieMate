@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MovieMate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="navbar" id="site-navbar"></header>
+
+  <main class="container admin-layout" id="admin-root">
+    <div class="admin-header">
+      <div>
+        <span class="badge badge-purple" style="margin-bottom:0.4rem">Role-Protected Console</span>
+        <h1 style="font-size:2rem">MovieMate Admin Dashboard</h1>
+      </div>
+      <a href="index.html" class="btn btn-ghost btn-sm">View Storefront</a>
+    </div>
+
+    <div id="admin-guard" class="empty-state">Verifying admin privileges...</div>
+
+    <div id="admin-content" style="display:none">
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" data-tab="overview" type="button">Overview &amp; Stats</button>
+        <button class="admin-tab" data-tab="movies" type="button">Movies</button>
+        <button class="admin-tab" data-tab="theatres" type="button">Theatres &amp; Screens</button>
+        <button class="admin-tab" data-tab="shows" type="button">Showtimes &amp; Pricing</button>
+        <button class="admin-tab" data-tab="bookings" type="button">All Bookings</button>
+      </div>
+
+      <!-- Overview -->
+      <section class="admin-panel" data-panel="overview">
+        <div class="stats-grid" id="admin-stats-grid"></div>
+        <div class="panel">
+          <div class="panel-header"><h3>Top Movies by Confirmed Revenue</h3></div>
+          <div class="table-wrap" id="top-movies-table"></div>
+        </div>
+      </section>
+
+      <!-- Movies -->
+      <section class="admin-panel" data-panel="movies" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Manage Movies</h3>
+            <button class="btn btn-primary btn-sm" id="add-movie-btn" type="button">+ Add Movie</button>
+          </div>
+          <div class="table-wrap" id="admin-movies-table"></div>
+        </div>
+      </section>
+
+      <!-- Theatres & Screens -->
+      <section class="admin-panel" data-panel="theatres" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Theatres</h3>
+            <button class="btn btn-primary btn-sm" id="add-theatre-btn" type="button">+ Add Theatre</button>
+          </div>
+          <div class="table-wrap" id="admin-theatres-table"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Screens (Auto-generates Regular, Premium &amp; Recliner seats)</h3>
+            <button class="btn btn-purple btn-sm" id="add-screen-btn" type="button">+ Add Screen</button>
+          </div>
+          <div class="table-wrap" id="admin-screens-table"></div>
+        </div>
+      </section>
+
+      <!-- Showtimes & Seat Prices -->
+      <section class="admin-panel" data-panel="shows" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Showtimes &amp; Seat Prices</h3>
+            <button class="btn btn-primary btn-sm" id="add-show-btn" type="button">+ Schedule Showtime</button>
+          </div>
+          <div class="table-wrap" id="admin-shows-table"></div>
+        </div>
+      </section>
+
+      <!-- All Bookings -->
+      <section class="admin-panel" data-panel="bookings" style="display:none">
+        <div class="panel">
+          <div class="panel-header"><h3>All Customer Bookings</h3></div>
+          <div class="table-wrap" id="admin-bookings-table"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Generic Admin Form Modal -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal" style="max-width:640px">
+      <div class="modal-header">
+        <h3 id="admin-modal-title">Edit</h3>
+        <button class="modal-close" id="admin-modal-close" type="button">✕</button>
+      </div>
+      <div id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
